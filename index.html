@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Slaapschema dreumes</title>
-<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je kiest hoe laat hij wakker werd, in welke stap je zit en hoe het dutje ging; een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
+<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je vult per dag in hoe laat hij wakker werd, elk dutje met begin en eind en de bedtijd; een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#ffd564;--ink:#1b2754;--card:#fff;--on:#1b2754;--onink:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754}
+:root{color-scheme:light;--bg:#ffd564;--ink:#1b2754;--card:#fff;--on:#1b2754;--onink:#fff;--field:#eef0f8;--err:#b3261e;--sleep:#1b2754}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754;--field:#33427c;--err:#ffb4a8;--sleep:#ffd564}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754;--field:#33427c;--err:#ffb4a8;--sleep:#ffd564}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,b.t{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
@@ -23,26 +23,38 @@ button:focus-visible{outline:3px solid #e2553d;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <style>
-#now{margin:6px 0 20px;font-size:17px}
+h1{margin-bottom:12px}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:4px}.nav button{flex:0 0 48px;font-size:22px}.nav b{flex:1;text-align:center;font-size:18px}
+button:disabled{opacity:.35;cursor:default}
+#now{margin:6px 0 16px;font-size:17px;text-align:center}
+[hidden]{display:none!important}
 .cols{display:grid;gap:24px}
-@media(min-width:680px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:8px}
-.row{display:flex;gap:8px}.row button{flex:1}
-.step{align-items:center}.step button{flex:0 0 56px;font-size:26px}
-#wake{flex:1;text-align:center;font:700 46px/1 "Baloo 2",sans-serif}
-.hint{margin:8px 0 0;font-size:15px}
+@media(min-width:680px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.r{background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.r b{display:block;margin-bottom:6px}.r b span{font-weight:400;float:right}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f input{flex:1 1 92px;min-width:92px;height:46px;font:700 18px Nunito,sans-serif;color:var(--ink);background:var(--field);border:0;border-radius:12px;padding:0 10px;text-align:center;-webkit-appearance:none;appearance:none}
+.f input::-webkit-date-and-time-value{text-align:center}
+.f button{background:var(--on);color:var(--onink)}.f button.q{background:var(--field);color:var(--ink)}
+input:focus-visible{outline:3px solid #e2553d;outline-offset:2px}
+.err{color:var(--err);font-weight:700;font-size:15px;margin:6px 0 0}.err:empty{display:none}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.row{display:flex;gap:8px}.row button{flex:1}.hint{margin:8px 0 0;font-size:15px}
+#add{width:100%;margin-bottom:10px}
 </style>
 <h1>Slaapschema</h1>
+<div class="nav"><button id="prev" aria-label="Vorige dag">‹</button><b id="dag"></b><button id="next" aria-label="Volgende dag">›</button></div>
 <p id="now" aria-live="polite"></p>
 <div class="cols"><div>
-<fieldset><legend>Hoe laat werd hij wakker?</legend>
-<div class="row step"><button id="min" aria-label="Kwartier eerder">−</button><output id="wake"></output><button id="plus" aria-label="Kwartier later">+</button></div></fieldset>
-<fieldset id="fitset"><legend>Is hij fit genoeg voor één dutje?</legend><div class="row" id="fit"></div></fieldset>
-<fieldset><legend>In welke stap zitten jullie?</legend><div class="row" id="stap"></div><p class="hint" id="staptxt"></p></fieldset>
-<fieldset><legend id="dutq"></legend><div class="row" id="dut"></div><p class="hint" id="duttxt"></p></fieldset>
+<div class="r"><b>Wakker</b><div class="f"><input type="time" id="wake" aria-label="Wakker om"><button id="wakeb"></button></div></div>
+<div id="naps"></div>
+<button id="add">+ Dutje toevoegen</button>
+<div class="r"><b>Bedtijd <span id="advies"></span></b><div class="f"><input type="time" id="bed" aria-label="Naar bed om"><button id="bedb"></button></div><p class="err" id="bede" aria-live="polite"></p></div>
+<fieldset id="fitset"><legend>Fit genoeg voor één dutje?</legend><div class="row" id="fit"></div></fieldset>
+<fieldset><legend>Stap in het plan</legend><div class="row" id="stap"></div><p class="hint" id="staptxt"></p></fieldset>
 </div>
 <style>
-#sky{position:relative;height:806px;border-radius:26px;overflow:hidden;color:#1b2754;background:linear-gradient(#1d2b5c 0,#1d2b5c 3%,#f59b7d 11%,#ffdf94 19%,#a5daf5 33%,#a5daf5 68%,#ffd08a 81%,#ee8671 88%,#1d2b5c 95%)}
+#sky{position:relative;border-radius:26px;overflow:hidden;color:#1b2754;background:linear-gradient(#1d2b5c 0,#1d2b5c 3%,#f59b7d 11%,#ffdf94 19%,#a5daf5 33%,#a5daf5 68%,#ffd08a 81%,#ee8671 88%,#1d2b5c 95%)}
 #sky svg{position:absolute;right:14px}
 .h{position:absolute;left:0;right:0;border-top:1px solid #ffffff55}
 .e{position:absolute;left:12px;right:80px;background:#fff;border-radius:12px;padding:0 12px;font-size:15px;line-height:24px;height:24px;display:flex;gap:10px;white-space:nowrap}
@@ -53,6 +65,13 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;mar
 #nu span{position:absolute;right:8px;top:-14px;background:#d8321d;color:#fff;border-radius:9px;font-size:13px;font-weight:700;padding:3px 8px}
 </style>
 <div id="sky" role="img"></div></div>
+<style>
+#hist{margin-top:36px}#hist .d{display:block;width:100%;text-align:left;font-weight:400;margin-top:10px;padding:10px 12px}
+.bar{display:block;position:relative;height:18px;border-radius:9px;background:var(--field);overflow:hidden;margin:6px 0}
+.bar i{position:absolute;top:0;bottom:0;background:var(--sleep)}
+.d small{font-size:14px}
+</style>
+<section id="hist"><h2>Afgelopen dagen</h2><div id="days"></div></section>
 <style>
 .tips{margin-top:36px}ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 28px;padding:0;margin:16px 0 0;list-style:none}
 li b{display:block}
@@ -69,62 +88,134 @@ li b{display:block}
 <script>
 {
 const $=i=>document.getElementById(i),f=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const hm=m=>m==null?'':f(m).padStart(5,'0'),mins=v=>v?+v.slice(0,2)*60+ +v.slice(3,5):null;
+const dur=m=>Math.floor(m/60)?Math.floor(m/60)+' u'+(m%60?' '+m%60+' min':''):m+' min';
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const date=k=>{const[a,b,c]=k.split('-');return new Date(+a,b-1,+c,12)},shift=(k,n)=>{const d=date(k);d.setDate(d.getDate()+n);return key(d)};
+const nowm=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const N1=[540,555,570,585,600],N2=[825,825,840,855,870],BEGIN=[315,330,345,360,375];
 const WHEN=['Week 1','Dag 8 t/m 11','Dag 12 t/m 15','Dag 16 t/m 19','Vanaf dag 20'];
-const day=new Date().toDateString();
-let s={wake:300,fit:true,stap:0,dut:'goed',day};
-const load=o=>{if(o&&typeof o==='object'){s={...s,...o};if(s.day!==day){s.dut='goed';s.fit=true;s.day=day}}};
-try{load(JSON.parse(localStorage.getItem('slaapschema')))}catch(e){}
-function plan(){
- const start=Math.max(s.wake,BEGIN[s.stap]),one=s.wake>=360&&s.fit;
- const bed=1140-({goed:0,kort:30,niet:one?60:45})[s.dut];
- let naps;
- if(one)naps=[[705,840,'Dutje','Wek hem uiterlijk 14:00']];
- else{const a=Math.max(N1[s.stap],s.wake+180);let i=N1.findIndex(x=>x>=a);if(i<0)i=4;
-  naps=[[a,a+45,'Dutje 1','Maximaal 45 minuten'],[N2[i],N2[i]+60,'Dutje 2','Ongeveer een uur']]}
- return{start,one,bed,naps,ev:[[start,'Dag begint, ontbijt'],[one?660:720,'Lunch'],[bed-90,'Avondeten'],[bed-30,'Bedritueel']]};
+let today=key(new Date()),cur=today,s={stap:0,days:{}};
+try{
+ const o=JSON.parse(localStorage.getItem('slaapdagboek'));
+ if(o&&o.days)s=o;
+ else{const p=JSON.parse(localStorage.getItem('slaapschema'));if(p)s.stap=p.stap||0}
+}catch(e){}
+const blank=()=>({wake:null,fit:true,naps:[{},{},{}],bed:null,extra:false});
+const D=k=>s.days[k]||blank();
+const has=d=>d.wake!=null||d.bed!=null||d.naps.some(n=>n.a!=null||n.skip);
+const set=fn=>{const d=D(cur);fn(d);if(has(d)||!d.fit||d.extra)s.days[cur]=d;else delete s.days[cur];
+ try{localStorage.setItem('slaapdagboek',JSON.stringify(s))}catch(e){}draw()};
+const ok=(n,i,d)=>n.a!=null&&!err(n,i,d);
+function err(n,i,d){
+ if(n.b!=null&&n.a==null)return'Vul ook de begintijd in.';
+ if(n.a!=null&&n.b!=null&&n.b<=n.a)return'De eindtijd moet na de begintijd liggen.';
+ if(n.a!=null&&i&&d.naps.slice(0,i).some(p=>p.a!=null&&n.a<(p.b??p.a)))return'Dit dutje begint voor het einde van het vorige.';
+ return'';
 }
-const btns=(id,opts,key)=>{$(id).innerHTML=opts.map(([v,t],i)=>`<button id="${id}${i}" aria-pressed="${s[key]===v}">${t}</button>`).join('');
- opts.forEach(([v],i)=>$(id+i).onclick=()=>{s[key]=v;draw();$(id+i).focus()})};
-const y=m=>(m-270)/60*52;
-const sun='<svg style="top:330px" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g stroke="#ffc93c" stroke-width="5" stroke-linecap="round"><path d="M28 4v5M28 47v5M4 28h5M47 28h5M11 11l4 4M41 41l4 4M45 11l-4 4M15 41l-4 4"/></g><circle cx="28" cy="28" r="14" fill="#ffc93c"/></svg>';
-const moon='<svg style="bottom:8px" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M28 5a17 17 0 1 0 11 27A15 15 0 0 1 28 5z" fill="#ffe9a8"/></svg>';
+function guess(){
+ for(let i=1;i<8;i++){const w=D(shift(cur,-i)).wake;if(w!=null)return w}
+ return 300;
+}
+function plan(){
+ const d=D(cur),wake=d.wake??guess(),start=Math.max(wake,BEGIN[s.stap]),[n1,n2,n3]=d.naps;
+ const one=wake>=360&&d.fit,o1=ok(n1,0,d),o2=ok(n2,1,d),o3=ok(n3,2,d);
+ const naps=[],put=(n,nm,p,len)=>naps.push(n?{a:n.a,b:n.b??Math.min(n.a+len,Math.max(945,n.a+30)),nm,real:true,open:n.b==null}:{a:p,b:Math.min(p+len,945),nm});
+ let cut=0,why='';
+ const judge=(n,o,nm,min,skip)=>{if(n.skip){cut=skip;why=nm+' overgeslagen'}else if(o&&n.b!=null&&n.b-n.a<min){cut=30;why=nm+' was kort'}};
+ if(one){
+  if(!n1.skip)put(o1&&n1,'Dutje 1',705,135);
+  if(o2)put(n2,'Dutje 2',0,60);else judge(n1,o1,'dutje',60,60);
+ }else{
+  let i=N1.findIndex(x=>x>=wake+180&&x>=N1[s.stap]);if(i<0)i=4;
+  if(!n1.skip)put(o1&&n1,'Dutje 1',N1[i],45);
+  const e=n1.skip?null:o1?naps[0].b:null;
+  const p=n1.skip?705:e!=null?Math.min(885,Math.max(750,Math.round((e+240)/5)*5)):N2[i];
+  if(!n2.skip)put(o2&&n2,'Dutje 2',p,n1.skip?120:60);
+  judge(n2,o2,'dutje 2',n1.skip?60:30,n1.skip?60:45);
+ }
+ if(o3){put(n3,'Dutje 3',0,45);cut=0;why=''}
+ const adv=1140-cut,badBed=d.bed!=null&&d.bed<960,bed=d.bed!=null&&!badBed?d.bed:adv;
+ const free=m=>{for(const n of naps)if(m>n.a-25&&m<n.b)m=n.b+10;return m};
+ return{d,wake,start,one,naps,adv,why,bed,badBed,ev:[[start,'Dag begint, ontbijt'],[free(one?660:720),'Lunch'],[free(bed-90),'Avondeten'],[bed-30,'Bedritueel']].filter(e=>e[0]<bed)};
+}
+$('naps').innerHTML=[0,1,2].map(i=>`<div class="r" id="n${i}"><b>Dutje ${i+1} <span id="l${i}"></span></b><div class="f"><input type="time" id="a${i}" aria-label="Dutje ${i+1} begin"><span>tot</span><input type="time" id="b${i}" aria-label="Dutje ${i+1} eind"><button id="g${i}"></button><button class="q" id="k${i}">Overgeslagen</button></div><p class="err" id="e${i}" aria-live="polite"></p></div>`).join('');
+const val=(id,m)=>{const e=$(id);if(document.activeElement!==e&&e.value!==hm(m))e.value=hm(m)};
+const btn=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
+const btns=(id,opts,v,cb)=>{$(id).innerHTML=opts.map(([x,t],i)=>`<button id="${id}${i}" aria-pressed="${v===x}">${t}</button>`).join('');opts.forEach(([x],i)=>$(id+i).onclick=()=>{cb(x);$(id+i).focus()})};
+const sun='<svg style="top:42%" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g stroke="#ffc93c" stroke-width="5" stroke-linecap="round"><path d="M28 4v5M28 47v5M4 28h5M47 28h5M11 11l4 4M41 41l4 4M45 11l-4 4M15 41l-4 4"/></g><circle cx="28" cy="28" r="14" fill="#ffc93c"/></svg>';
+const moon='<svg style="bottom:6px" width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path d="M28 5a17 17 0 1 0 11 27A15 15 0 0 1 28 5z" fill="#ffe9a8"/></svg>';
+let from=270,till=1200;
+const y=m=>(m-from)/60*52;
 function draw(){
- const p=plan();
- $('wake').textContent=f(s.wake);$('min').disabled=s.wake<=270;$('plus').disabled=s.wake>=450;
- $('fitset').hidden=s.wake<360;
- btns('fit',[[true,'Ja, fit'],[false,'Nee, moe']],'fit');
- btns('stap',[0,1,2,3,4].map(i=>[i,i+1]),'stap');
- $('staptxt').textContent=`${WHEN[s.stap]}: dutje 1 om ${f(N1[s.stap])}, dag begint niet vóór ${f(BEGIN[s.stap])}. Lukt het nog niet? Blijf dan wat langer op deze stap.`;
- $('dutq').textContent=p.one?'Hoe ging het dutje?':'Hoe ging dutje 2?';
- btns('dut',[['goed','Goed'],['kort','Kort'],['niet','Mislukt']],'dut');
- $('duttxt').textContent=s.dut==='goed'?'Bedtijd blijft 19:00.':`Vanavond eerder naar bed: ${f(p.bed)}.`;
- let h='';for(let m=300;m<1200;m+=60)h+=`<div class="h" style="top:${y(m)}px"></div>`;
- const z=(a,b,t,d)=>`<div class="e z" style="top:${y(a)}px;height:${y(b)-y(a)}px"><b class="t">${t}</b>${d}</div>`;
- const gap=p.start-s.wake;
- if(gap>=45)h+=z(s.wake,p.start-4,'Donker en saai',gap>=60?`Tot ${f(p.start)}`:'');
- p.naps.forEach(n=>{const slim=n[1]-n[0]<60;h+=slim
-  ?`<div class="e z" style="top:${y(n[0])}px;height:${y(n[1])-y(n[0])}px;line-height:27px"><b>${f(n[0])}–${f(n[1])}</b> ${n[2]}</div>`
-  :z(n[0],n[1],`${f(n[0])}–${f(n[1])}`,n[2]+(n[1]-n[0]>60?'<br>'+n[3]:''))});
+ const p=plan(),d=p.d,T=cur===today;
+ $('dag').textContent=T?'Vandaag':date(cur).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+ $('next').disabled=T;
+ val('wake',d.wake);btn('wakeb',d.wake!=null?'Wis':T?'Nu':'');
+ val('bed',d.bed);btn('bedb',d.bed!=null?'Wis':T?'Nu':'');
+ $('bede').textContent=p.badBed?'Kies een bedtijd vanaf 16:00.':'';
+ $('advies').textContent='advies '+f(p.adv);
+ d.naps.forEach((n,i)=>{
+  $('n'+i).hidden=i===1?p.one&&!d.extra&&n.a==null&&!n.skip:i===2?!d.extra&&n.a==null:false;
+  val('a'+i,n.a);val('b'+i,n.b);$('a'+i).disabled=$('b'+i).disabled=!!n.skip;
+  const er=err(n,i,d);$('e'+i).textContent=er;
+  $('l'+i).textContent=n.skip?'overgeslagen':!er&&n.b!=null?dur(n.b-n.a):'';
+  btn('g'+i,n.skip||n.a!=null&&n.b!=null?'Wis':!T?'':n.a==null?'Slaapt nu':'Wakker nu');
+  $('k'+i).hidden=n.skip||n.a!=null||n.b!=null||i===2;
+ });
+ $('add').hidden=!$('n2').hidden;
+ $('fitset').hidden=p.wake<360;
+ btns('fit',[[true,'Ja, fit'],[false,'Nee, moe']],d.fit,v=>set(d=>d.fit=v));
+ btns('stap',[0,1,2,3,4].map(i=>[i,i+1]),s.stap,v=>set(()=>s.stap=v));
+ $('staptxt').textContent=`${WHEN[s.stap]}: dutje 1 om ${f(N1[s.stap])}, dag begint niet vóór ${f(BEGIN[s.stap])}.`;
+ from=Math.min(270,Math.floor((p.wake-15)/30)*30);till=Math.max(1200,p.bed+50);
+ $('sky').style.height=y(till)+'px';
+ let h='';for(let m=Math.ceil(from/60)*60;m<till;m+=60)if(m>from)h+=`<div class="h" style="top:${y(m)}px"></div>`;
+ if(p.start-p.wake>=45)h+=`<div class="e z" style="top:${y(p.wake)}px;height:${y(p.start-4)-y(p.wake)}px"><b class="t">Donker en saai</b></div>`;
+ p.naps.forEach(n=>{const H=Math.max(24,y(n.b)-y(n.a)),t=`${f(n.a)}–${n.open?'…':f(n.b)}`;
+  h+=`<div class="e z" style="top:${y(n.a)}px;height:${H}px;${H<50?`padding-block:0;line-height:${H}px`:''}"><b>${t}</b> ${n.nm}</div>`});
  p.ev.forEach(e=>h+=`<div class="e" style="top:${y(e[0])}px"><time>${f(e[0])}</time>${e[1]}</div>`);
  h+=`<div class="e" style="top:${y(p.bed)}px;background:#ffd564"><time>${f(p.bed)}</time><b>Slapen</b></div>`;
  $('sky').innerHTML=sun+moon+h+'<div id="nu" hidden><span>Nu</span></div>';
- $('sky').setAttribute('aria-label','Tijdlijn: '+[...p.ev.map(e=>[e[0],e[1]]),...p.naps.map(n=>[n[0],n[2]+' tot '+f(n[1])]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).map(e=>f(e[0])+' '+e[1]).join(', '));
- tick();
- try{localStorage.setItem('slaapschema',JSON.stringify(s))}catch(e){}
+ $('sky').setAttribute('aria-label','Tijdlijn: '+[...p.ev,...p.naps.map(n=>[n.a,n.nm+' tot '+f(n.b)]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).map(e=>f(e[0])+' '+e[1]).join(', '));
+ hist();tick();
+}
+function hist(){
+ const ks=Object.keys(s.days).filter(k=>has(s.days[k])).sort().reverse().slice(0,14);
+ $('hist').hidden=!ks.length;
+ const X=m=>Math.min(100,Math.max(0,(m-240)/1080*100));
+ $('days').innerHTML=ks.map(k=>{
+  const d=s.days[k],pb=D(shift(k,-1)).bed,good=d.naps.filter((n,i)=>ok(n,i,d)&&n.b!=null),bl=(a,b)=>`<i style="left:${X(a)}%;width:${X(b)-X(a)}%"></i>`;
+  const tot=good.reduce((t,n)=>t+n.b-n.a,0),t=[];
+  if(d.wake!=null)t.push('wakker '+f(d.wake));
+  if(good.length)t.push('dutjes '+dur(tot));
+  if(d.bed!=null)t.push('bed '+f(d.bed));
+  if(d.wake!=null&&pb!=null)t.push('nacht ervoor '+dur(d.wake+1440-pb));
+  return`<button class="d" id="d-${k}"><b>${k===today?'Vandaag':date(k).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'short'})}</b><span class="bar">${d.wake!=null?bl(240,d.wake):''}${good.map(n=>bl(n.a,n.b)).join('')}${d.bed!=null?bl(d.bed,1320):''}</span><small>${t.join(' · ')}</small></button>`}).join('');
+ ks.forEach(k=>$('d-'+k).onclick=()=>{go(k);scrollTo(0,0)});
 }
 function tick(){
- const d=new Date(),m=d.getHours()*60+d.getMinutes(),p=plan(),n=$('nu');
- n.hidden=m<270||m>1200;n.style.top=y(m)+'px';
- const nap=p.naps.find(n=>m>=n[0]&&m<n[1]);
- const next=[...p.ev,...p.naps.map(n=>[n[0],n[2]]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).find(e=>e[0]>m);
- $('now').textContent=nap?`Nu: ${nap[2].toLowerCase()}, tot ${f(nap[1])}.`:next?`Straks om ${f(next[0])}: ${next[1].toLowerCase()}.`:'De dag zit erop. Welterusten.';
+ const T=cur===today,m=nowm(),p=plan(),n=$('nu');
+ n.hidden=!T||m<from||m>till;n.style.top=y(m)+'px';
+ if(!T){$('now').textContent='';return}
+ const nap=p.naps.find(n=>m>=n.a&&(n.open||m<n.b)&&n.real&&(n.open||m<n.b));
+ const next=[...p.ev,...p.naps.filter(n=>!n.real).map(n=>[n.a,n.nm]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).find(e=>e[0]>m);
+ $('now').textContent=p.d.bed!=null&&!p.badBed&&m>=p.d.bed?'Hij slaapt. Welterusten.':nap?.open?`Slaapt sinds ${f(nap.a)}. Wek hem rond ${f(nap.b)}.`:next?`Straks om ${f(next[0])}: ${next[1].toLowerCase()}.`+(p.why?` Vanavond eerder naar bed, want ${p.why}.`:''):`Tijd voor bed, advies ${f(p.adv)}.`;
 }
-$('min').onclick=()=>{s.wake=Math.max(270,s.wake-15);draw()};
-$('plus').onclick=()=>{s.wake=Math.min(450,s.wake+15);draw()};
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>s);
-const go=d=>{if(d&&d.day)load(d);draw();setInterval(()=>{if(new Date().toDateString()!==s.day)location.reload();else tick()},30000)};
-hot?.ready?hot.ready(go):go(hot?.data);
+const go=k=>{document.activeElement?.blur?.();cur=k;draw()};
+$('prev').onclick=()=>go(shift(cur,-1));$('next').onclick=()=>{if(cur<today)go(shift(cur,1))};
+for(const id of['wake','bed']){
+ $(id).addEventListener('input',()=>set(d=>d[id]=mins($(id).value)));
+ $(id+'b').onclick=()=>set(d=>d[id]=d[id]!=null?null:nowm());
+}
+[0,1,2].forEach(i=>{
+ for(const c of['a','b'])$(c+i).addEventListener('input',()=>set(d=>{d.naps[i][c]=mins($(c+i).value)}));
+ $('g'+i).onclick=()=>set(d=>{const n=d.naps[i];if(n.skip||n.a!=null&&n.b!=null)d.naps[i]={};else if(n.a==null)n.a=nowm();else n.b=nowm()});
+ $('k'+i).onclick=()=>set(d=>{d.naps[i]={skip:true}});
+});
+$('add').onclick=()=>set(d=>d.extra=true);
+const fresh=()=>{const t=key(new Date());if(t!==today){const was=cur===today;today=t;if(was)cur=t;draw()}else tick()};
+setInterval(fresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
+draw();
 }
 </script></body></html>
