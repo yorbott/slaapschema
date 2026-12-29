@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Slaapschema dreumes</title>
-<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je vult per dag in hoe laat hij wakker werd, elk dutje met begin en eind en de bedtijd; een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je vult per dag in hoe laat hij wakker werd, elk dutje met begin en eind en de bedtijd; een tab onderaan wisselt tussen de kleurrijke pagina en een compacte pagina met klokring en één knop. Een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="Slaapschema">
@@ -12,11 +12,14 @@
 :root{color-scheme:light;--bg:#ffd564;--ink:#1b2754;--card:#fff;--on:#1b2754;--onink:#fff;--field:#eef0f8;--err:#b3261e;--sleep:#1b2754}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754;--field:#33427c;--err:#ffb4a8;--sleep:#ffd564}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754;--field:#33427c;--err:#ffb4a8;--sleep:#ffd564}
+:root{--nb:#f2f2f7;--nc:#fff;--nt:#000;--n2:#6c6c72;--nl:#e2e2e7;--ns:#5856d6;--np:#c9c8f3;--no:#c93400;--nf:#e5e5ea;--nk:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#000;--nc:#1c1c1e;--nt:#fff;--n2:#a1a1a8;--nl:#38383a;--ns:#7d7aff;--np:#3b3a78;--no:#ff9f0a;--nf:#2c2c2e;--nk:#636366}}
+:root[data-theme=dark]{--nb:#000;--nc:#1c1c1e;--nt:#fff;--n2:#a1a1a8;--nl:#38383a;--ns:#7d7aff;--np:#3b3a78;--no:#ff9f0a;--nf:#2c2c2e;--nk:#636366}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,b.t{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
 h1{font-size:34px}h2{font-size:22px}
-main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+main{max-width:1080px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 16px 48px}
 button{font:700 16px Nunito,sans-serif;min-height:44px;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:6px 10px;cursor:pointer}
 button[aria-pressed=true]{background:var(--on);color:var(--onink)}
 button:focus-visible{outline:3px solid #e2553d;outline-offset:2px}
@@ -77,7 +80,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:700;padding:0;mar
 .tips{margin-top:36px}ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 28px;padding:0;margin:16px 0 0;list-style:none}
 li b{display:block}
 </style>
-<section class="tips"><h2>Als het anders loopt</h2><ul>
+<section class="tips"><h2>Als het anders loopt</h2><ul id="tips">
 <li><b>Te vroeg wakker</b>Houd het donker en saai tot de dag begint. Huilt hij, troost hem dan kort en rustig.</li>
 <li><b>Laat of lang dutje</b>Maak hem uiterlijk 15:45 wakker. Geef na 16:00 geen dutje meer.</li>
 <li><b>Moe rond 9:00</b>Ga rond 8:00 even naar buiten. Let op dat hij niet even wegdommelt in de auto of kinderwagen.</li>
@@ -86,6 +89,54 @@ li b{display:block}
 <li><b>Overleg met consultatiebureau of huisarts</b>Bij vaak snurken, pijn of als hij overdag erg moe is.</li>
 </ul><p class="hint">Alle tijden zijn richttijden. Een kwartier speling is prima. Vul in wanneer hij echt slaapt, niet wanneer je hem neerlegt.</p></section>
 </main>
+<style>
+.nw{background:var(--nb);color:var(--nt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+#nw{max-width:440px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 16px 0;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+#nw button{font:600 17px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:none;color:var(--ns)}
+#nw h2,#nw h1{font:700 20px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+#nw h1{flex:1;text-align:center;font-size:17px;font-weight:600}
+.hd{display:flex;align-items:center;height:44px}.hd button{width:44px;line-height:1!important;font-size:28px!important;font-weight:400!important;padding:0}
+#dial{position:relative;width:min(248px,34vh);min-width:212px;margin:2px auto 12px}
+#dial svg{display:block;width:100%}
+#mid{position:absolute;inset:21%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--n2)}
+#mid strong{font:700 34px/1.1 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--nt);font-variant-numeric:tabular-nums;white-space:nowrap}
+#nw #act{display:block;width:100%;min-height:56px;border-radius:16px;background:var(--ns);color:#fff;font-size:19px;transition:transform .15s}
+:root[data-theme=dark] #nw #act{color:#000}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #nw #act{color:#000}}
+#act:active{transform:scale(.97)}
+#sub{display:flex;justify-content:center;gap:8px;min-height:44px}#sub:empty{min-height:12px}
+#nw #sub button{font-weight:500;font-size:16px}
+.gl{background:var(--nc);border-radius:14px;overflow:hidden}
+.li{display:flex;align-items:center;gap:6px;min-height:46px;margin-left:16px;padding-right:12px;border-top:.5px solid var(--nl)}
+.li:first-child{border-top:0}.li>span:first-child{flex:1}.li small{color:var(--n2);font-size:14px;margin-left:6px}
+.tm{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:58px;min-height:34px;border-radius:9px;background:var(--nf);font-variant-numeric:tabular-nums}
+.tm.p{background:none;color:var(--n2)}.tm.x{color:var(--no)}
+.tm input{position:absolute;inset:-5px 0;width:100%;height:44px;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tm:focus-within{outline:2px solid var(--ns)}
+#nw button:focus-visible,.tb button:focus-visible{outline:2px solid var(--ns);outline-offset:2px}
+.m3{display:flex;justify-content:space-between;padding:9px 16px 10px;border-top:.5px solid var(--nl);font-size:15px;font-variant-numeric:tabular-nums}.m3 span{display:block;color:var(--n2);font-size:13px}
+#nmsg{color:var(--no);font-size:14px;margin:8px 16px 0}#nmsg:empty{display:none}
+.hh{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 8px}.hh span{color:var(--n2);font-size:15px}
+#wk{display:flex;gap:6px;padding:12px}#nw #wk button{flex:1;padding:0;font-size:13px;font-weight:500;color:var(--n2)}#nw #wk button[aria-pressed=true]{color:var(--ns);font-weight:700;background:none}
+.co{display:block;position:relative;height:112px;border-radius:7px;background:var(--nf);overflow:hidden;margin-bottom:6px}.co i{position:absolute;left:0;right:0;background:var(--ns)}
+.sg{display:flex;background:var(--nf);border-radius:10px;padding:2px}
+#nw .sg button,.tb .sg button{flex:1;min-height:40px;border-radius:8px;background:none;color:var(--nt);font:500 15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 12px}
+#nw .sg button[aria-pressed=true],.tb .sg button[aria-pressed=true]{background:var(--nk);color:var(--nt);font-weight:600;box-shadow:0 1px 4px #0002}
+.pl{padding:12px}.pl p{margin:10px 4px 0;font-size:15px;color:var(--n2)}
+#nw details{margin-top:24px}#nw summary{padding:12px 16px;cursor:pointer;font-weight:500}#nw details ul{display:block;margin:0;padding:0 16px 12px}#nw details li{margin-top:12px;font-size:15px;color:var(--n2)}#nw details li b{color:var(--nt)}
+.tb{max-width:440px;margin:0 auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+body:not(.nw) main{padding-bottom:16px}body:not(.nw) .tb .sg{background:var(--card);border-radius:14px}body:not(.nw) .tb .sg button{color:var(--ink);border-radius:12px;font-family:Nunito,sans-serif}body:not(.nw) .tb .sg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+@media(min-width:680px){#nw{max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.hd{grid-column:1/-1}#dial{width:280px}}
+</style>
+<div id="nw" hidden>
+<div class="hd"><button id="np" aria-label="Vorige dag">‹</button><h1 id="nd"></h1><button id="nn" aria-label="Volgende dag">›</button></div>
+<section><div id="dial"><div id="ring"></div><div id="mid"></div></div>
+<button id="act"></button><div id="sub"></div></section>
+<section><div class="gl" id="lst"></div><p id="nmsg" aria-live="polite"></p>
+<div class="hh"><h2>Wakker</h2><span id="avg"></span></div><div class="gl" id="wk"></div></section>
+<section><div class="hh"><h2>Stap in het plan</h2></div><div class="gl pl"><div class="sg" id="nst"></div><p id="nstt"></p></div></section>
+<section><details class="gl"><summary>Als het anders loopt</summary><ul id="ntips"></ul></details></section>
+</div>
+<nav class="tb" aria-label="Weergave"><div class="sg"><button id="t0">Huidig</button><button id="t1">Nieuw</button></div></nav>
 <script>
 {
 const $=i=>document.getElementById(i),f=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -182,7 +233,7 @@ function draw(){
   :`<div class="e two" style="top:${y(p.bed-15)}px;height:50px;background:#ffd564"><span><time>${f(p.bed-15)}</time>In bed leggen</span><span><time>${f(p.bed)}</time><b>Slapen</b></span></div>`;
  $('sky').innerHTML=sun+moon+h+'<div id="nu" hidden><span>Nu</span></div>';
  $('sky').setAttribute('aria-label','Tijdlijn: '+[...p.ev,...inbed(p),...p.naps.map(n=>[n.a,n.nm+' tot '+f(n.b)]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).map(e=>f(e[0])+' '+e[1]).join(', '));
- hist();tick();
+ hist();tick();draw2();
 }
 function hist(){
  const ks=Object.keys(s.days).filter(k=>has(s.days[k])).sort().reverse().slice(0,14);
@@ -218,8 +269,73 @@ for(const id of['wake','bed']){
  $('k'+i).onclick=()=>set(d=>{d.naps[i]={skip:true}});
 });
 $('add').onclick=()=>set(d=>d.extra=true);
-const fresh=()=>{const t=key(new Date());if(t!==today){const was=cur===today;today=t;if(was)cur=t;draw()}else tick()};
+const fresh=()=>{const t=key(new Date());if(t!==today){const was=cur===today;today=t;if(was)cur=t;draw()}else{tick();draw2()}};
 setInterval(fresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
-draw();
+
+let last=null;
+const act=(txt,path)=>{const prev=JSON.stringify(D(cur)),had=!!s.days[cur];set(d=>path(d,nowm()));last={skip:txt,k:cur,prev,had,path,at:Date.now(),m:nowm()};draw2()};
+const undo=()=>{const l=last;last=null;s.days[l.k]=JSON.parse(l.prev);set(()=>{});};
+const nudge=()=>{last.m-=5;last.at=Date.now();set(d=>last.path(d,last.m))};
+const row=(id,nm,two)=>`<div class="li" id="r${id}"><span>${nm}<small id="s${id}"></small></span><button id="x${id}" hidden>Herstel</button><span class="tm" id="ta${id}"><span></span><input type="time" id="ia${id}" aria-label="${nm}${two?' begin':''}"></span>${two?`<span id="to${id}">–</span><span class="tm" id="tb${id}"><span></span><input type="time" id="ib${id}" aria-label="${nm} eind"></span>`:''}</div>`;
+$('lst').innerHTML=row('W','Wakker')+row(0,'Dutje 1',1)+row(1,'Dutje 2',1)+row(2,'Dutje 3',1)+row('N','Nacht')+'<div class="li" id="rf"><span>Aantal dutjes</span><div class="sg" id="nfit"></div></div><div class="m3" id="m3"></div>';
+$('ntips').innerHTML=$('tips').innerHTML;
+const tm=(id,m,pl,bad)=>{const w=$('t'+id),i=$('i'+id);w.firstChild.textContent=m!=null?f(m):pl!=null?f(pl):'–';w.className='tm'+(m==null?' p':'')+(bad?' x':'');if(document.activeElement!==i&&i.value!==hm(m))i.value=hm(m)};
+for(const e of document.querySelectorAll('.tm input'))e.addEventListener('click',()=>{try{e.showPicker()}catch(x){}});
+const edit=(id,fn)=>$(id).addEventListener('input',()=>{last=null;set(d=>fn(d,mins($(id).value)))});
+edit('iaW',(d,v)=>d.wake=v);edit('iaN',(d,v)=>d.bed=v);
+[0,1,2].forEach(i=>{edit('ia'+i,(d,v)=>{if(v==null)d.naps[i]={};else d.naps[i].a=v});edit('ib'+i,(d,v)=>d.naps[i].b=v);$('x'+i).onclick=()=>set(d=>d.naps[i]={})});
+const AR=(a,b,c,w=20)=>{if(b-a<1)return'';const q=m=>{const t=(m-720)/1440*2*Math.PI;return[120+104*Math.sin(t),120-104*Math.cos(t)]},A=q(a),B=q(b);return`<path d="M${A}A104 104 0 ${b-a>720?1:0} 1 ${B}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+const cd=m=>m<60?m+' min':Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+function state(p,m){
+ const d=p.d,oi=d.naps.findIndex((n,i)=>ok(n,i,d)&&n.b==null);
+ if(oi>=0){const n=d.naps[oi],w=p.naps.find(x=>x.nm==='Dutje '+(oi+1)),wk=w?w.b:n.a+45;return{t:'Slaapt',v:cd(Math.max(0,m-n.a)),u:'wek om '+f(wk),b:'Hij is wakker',go:(d,m)=>d.naps[oi].b=Math.max(m,d.naps[oi].a+1)}}
+ if(d.bed!=null&&!p.badBed&&m>=d.bed)return{t:'Slaapt sinds',v:f(d.bed),u:'welterusten'};
+ if(d.wake==null&&m<600&&!d.naps.some(n=>n.a!=null))return{t:'Goedemorgen',v:f(m),u:m<p.start?'dag begint '+f(p.start):'',b:'Hij is wakker',go:(d,m)=>d.wake=m};
+ const n=p.naps.find(x=>!x.real),free=d.naps.findIndex(x=>x.a==null&&!x.skip);
+ if(n&&m<960){const i=+n.nm.slice(-1)-1;return{t:n.nm+(m<n.a-15?', in bed over':''),v:m<n.a-15?cd(n.a-15-m):'Nu',u:m<n.a-15?'om '+f(n.a-15):'slapen rond '+f(n.a),b:'Hij slaapt',go:(d,m)=>d.naps[i]={a:m},skip:m>=n.a-45?i:null}}
+ const b=p.bed-15;
+ return{t:'Nacht'+(m<b?', in bed over':''),v:m<b?cd(b-m):'Nu',u:m<b?'om '+f(b):'slapen rond '+f(p.bed),b:m>=960||free>=0?'Hij slaapt':'',go:(d,m)=>{if(m>=960)d.bed=m;else{d.naps[free]={a:m};d.extra=true}}};
+}
+function draw2(){
+ const p=plan(),d=p.d,T=cur===today,m=nowm(),st=T?state(p,m):null;
+ $('nd').textContent=T?'Vandaag':date(cur).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+ $('nn').disabled=T;
+ let g='<circle cx="120" cy="120" r="104" fill="none" stroke="var(--nf)" stroke-width="20"/>';
+ g+=AR(0,p.wake,d.wake!=null?'var(--ns)':'var(--np)')+AR(p.bed,1440,d.bed!=null&&!p.badBed?'var(--ns)':'var(--np)');
+ p.naps.forEach(n=>g+=AR(n.a,n.open&&T?Math.max(n.a+1,m):n.b,n.real?'var(--ns)':'var(--np)'));
+ for(const[h,x,y]of[[12,120,48],[18,192,125],[0,120,202],[6,48,125]])g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="var(--n2)">${h}</text>`;
+ if(T){const t=(m-720)/1440*2*Math.PI;g+=`<circle cx="${120+104*Math.sin(t)}" cy="${120-104*Math.cos(t)}" r="8" fill="var(--no)" stroke="var(--nb)" stroke-width="3"/>`}
+ $('ring').innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true">${g}</svg>`;
+ const good=d.naps.filter((n,i)=>ok(n,i,d)&&n.b!=null),tot=good.reduce((t,n)=>t+n.b-n.a,0);
+ $('mid').innerHTML=st?`${st.t}<strong>${st.v}</strong>${st.u}`:`Dutjes<strong>${good.length?cd(tot):'–'}</strong>`;
+ $('act').hidden=!st?.b;if(st?.b){$('act').textContent=st.b;$('act').onclick=()=>act('',st.go)}
+ const fr=last&&last.k===cur&&Date.now()-last.at<300000;
+ $('sub').innerHTML=fr?(last.skip?'':'<button id="u5">5 min eerder</button>')+'<button id="uu">Ongedaan maken</button>':st?.skip!=null?`<button id="us">Dutje ${st.skip+1} overslaan</button>`:'';
+ if(fr){if(!last.skip)$('u5').onclick=nudge;$('uu').onclick=undo}else if(st?.skip!=null)$('us').onclick=()=>act('skip',d=>d.naps[st.skip]={skip:true});
+ tm('aW',d.wake,p.wake);tm('aN',d.bed,p.adv,p.badBed);$('sN').textContent=d.bed!=null&&!p.badBed?'':p.why?'eerder, '+p.why:'';
+ let msg=p.badBed?'Kies voor de nacht een tijd vanaf 16:00.':'';
+ d.naps.forEach((n,i)=>{
+  const q=p.naps.find(x=>x.nm==='Dutje '+(i+1)),e=err(n,i,d),logged=n.a!=null||n.b!=null;
+  if(e)msg=`Dutje ${i+1}: ${e}`;
+  $('r'+i).hidden=!(q||logged||n.skip);
+  for(const c of['a','b'])$('t'+c+i).hidden=!!n.skip;$('to'+i).hidden=!!n.skip;$('x'+i).hidden=!n.skip;
+  $('s'+i).textContent=n.skip?'overgeslagen':logged&&n.b!=null&&!e?dur(n.b-n.a):'';
+  tm('a'+i,n.a,q?.a,e);tm('b'+i,n.b,q?.b,e);
+ });
+ $('nmsg').textContent=msg;
+ $('rf').hidden=p.wake<360||d.naps[0].a!=null;
+ btns('nfit',[[true,'1'],[false,'2']],d.fit,v=>set(d=>d.fit=v));
+ $('m3').innerHTML=p.ev.slice(1).map(e=>`<div><span>${e[1]}</span>${f(e[0])}</div>`).join('');
+ const ks=[6,5,4,3,2,1,0].map(i=>shift(today,-i)),Y=m=>Math.min(100,Math.max(0,(m-240)/1080*100)),bl=(a,b)=>`<i style="top:${Y(a)}%;height:${Y(b)-Y(a)}%"></i>`,wk=ks.map(k=>D(k).wake).filter(x=>x!=null);
+ $('avg').textContent=wk.length?'gemiddeld '+f(Math.round(wk.reduce((a,b)=>a+b)/wk.length)):'';
+ $('wk').innerHTML=ks.map((k,j)=>{const x=D(k),n=date(k).toLocaleDateString('nl-NL',{weekday:'short'});return`<button id="w${j}" aria-pressed="${k===cur}" aria-label="${date(k).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}${x.wake!=null?', wakker om '+f(x.wake):''}"><span class="co">${x.wake!=null?bl(240,x.wake):''}${x.naps.filter((n,i)=>ok(n,i,x)&&n.b!=null).map(n=>bl(n.a,n.b)).join('')}${x.bed!=null?bl(x.bed,1320):''}</span>${x.wake!=null?f(x.wake):'–'}<br>${n}</button>`}).join('');
+ ks.forEach((k,j)=>$('w'+j).onclick=()=>{go(k);scrollTo(0,0)});
+ btns('nst',[0,1,2,3,4].map(i=>[i,i+1]),s.stap,v=>set(()=>s.stap=v));$('nstt').textContent=$('staptxt').textContent;
+}
+$('np').onclick=()=>go(shift(cur,-1));$('nn').onclick=()=>{if(cur<today)go(shift(cur,1))};
+const view=n=>{document.body.classList.toggle('nw',n);document.querySelector('main').hidden=n;$('nw').hidden=!n;$('t0').setAttribute('aria-pressed',!n);$('t1').setAttribute('aria-pressed',n)};
+[0,1].forEach(n=>$('t'+n).onclick=()=>{view(!!n);scrollTo(0,0);try{localStorage.setItem('slaapweergave',n)}catch(e){}});
+let w0='0';try{w0=localStorage.getItem('slaapweergave')}catch(e){}
+draw();view(w0==='1');
 }
 </script></body></html>
