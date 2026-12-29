@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Slaapschema dreumes</title>
-<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je vult per dag in hoe laat hij wakker werd, elk dutje met begin en eind en de bedtijd; een tab onderaan wisselt tussen de kleurrijke pagina en een compacte pagina met klokring en één knop. Een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
+<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je vult per dag in hoe laat hij wakker werd, elk dutje met begin en eind en de bedtijd; een tab onderaan wisselt tussen de kleurrijke pagina en een speelse compacte pagina met klokring, zon- en maangezichtje en één knop. Een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
@@ -12,9 +12,9 @@
 :root{color-scheme:light;--bg:#ffd564;--ink:#1b2754;--card:#fff;--on:#1b2754;--onink:#fff;--field:#eef0f8;--err:#b3261e;--sleep:#1b2754}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754;--field:#33427c;--err:#ffb4a8;--sleep:#ffd564}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754;--field:#33427c;--err:#ffb4a8;--sleep:#ffd564}
-:root{--nb:#f2f2f7;--nc:#fff;--nt:#000;--n2:#6c6c72;--nl:#e2e2e7;--ns:#5856d6;--np:#c9c8f3;--no:#c93400;--nf:#e5e5ea;--nk:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#000;--nc:#1c1c1e;--nt:#fff;--n2:#a1a1a8;--nl:#38383a;--ns:#7d7aff;--np:#3b3a78;--no:#ff9f0a;--nf:#2c2c2e;--nk:#636366}}
-:root[data-theme=dark]{--nb:#000;--nc:#1c1c1e;--nt:#fff;--n2:#a1a1a8;--nl:#38383a;--ns:#7d7aff;--np:#3b3a78;--no:#ff9f0a;--nf:#2c2c2e;--nk:#636366}
+:root{--nb:#f3f4fc;--nc:#fff;--nt:#1d2350;--n2:#646a90;--nl:#e4e6f4;--ns:#5f52e0;--np:#cfcbfa;--na:#1f9bea;--nq:#b9e1fb;--no:#c23a1e;--nf:#e9ebf7;--nk:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb:#10132c;--nc:#1c2145;--nt:#f4f5ff;--n2:#a9afd6;--nl:#2e3463;--ns:#9a90ff;--np:#433f8a;--na:#52b9f7;--nq:#27507a;--no:#ff9b85;--nf:#2a3060;--nk:#5560a8}}
+:root[data-theme=dark]{--nb:#10132c;--nc:#1c2145;--nt:#f4f5ff;--n2:#a9afd6;--nl:#2e3463;--ns:#9a90ff;--np:#433f8a;--na:#52b9f7;--nq:#27507a;--no:#ff9b85;--nf:#2a3060;--nk:#5560a8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,b.t{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
@@ -90,22 +90,21 @@ li b{display:block}
 </ul><p class="hint">Alle tijden zijn richttijden. Een kwartier speling is prima. Vul in wanneer hij echt slaapt, niet wanneer je hem neerlegt.</p></section>
 </main>
 <style>
-.nw{background:var(--nb);color:var(--nt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-#nw{max-width:440px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 16px 0;font-size:17px;line-height:1.3;letter-spacing:-.01em}
-#nw button{font:600 17px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:none;color:var(--ns)}
-#nw h2,#nw h1{font:700 20px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.nw{background:var(--nb);color:var(--nt);font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
+#nw{margin:auto;padding:0 16px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+#nw button{font:600 17px ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;background:none;color:var(--ns)}
+#nw h2,#nw h1{font:700 20px/1.2 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
 #nw h1{flex:1;text-align:center;font-size:17px;font-weight:600}
-.hd{display:flex;align-items:center;height:44px}.hd button{width:44px;line-height:1!important;font-size:28px!important;font-weight:400!important;padding:0}
-#dial{position:relative;width:min(248px,34vh);min-width:212px;margin:2px auto 12px}
-#dial svg{display:block;width:100%}
-#mid{position:absolute;inset:21%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--n2)}
-#mid strong{font:700 34px/1.1 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--nt);font-variant-numeric:tabular-nums;white-space:nowrap}
-#nw #act{display:block;width:100%;min-height:56px;border-radius:16px;background:var(--ns);color:#fff;font-size:19px;transition:transform .15s}
-:root[data-theme=dark] #nw #act{color:#000}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #nw #act{color:#000}}
-#act:active{transform:scale(.97)}
+.hd{display:flex;align-items:center;height:44px}.hd button{width:44px;line-height:1!important;padding-bottom:7px!important;font-size:28px!important;font-weight:400!important;padding:0}
+#dial{position:relative;width:min(256px,36vh);min-width:220px;margin:0 auto}
+#dial svg{display:block;width:100%;overflow:visible}
+#mid{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--n2)}
+#mid strong{font:800 34px/1.1 ui-rounded,Nunito,system-ui,sans-serif;color:var(--nt);font-variant-numeric:tabular-nums;white-space:nowrap}
+#nw #act{display:block;width:100%;min-height:56px;border-radius:20px;background:var(--ab);color:var(--at);font-size:20px;font-weight:800;box-shadow:0 4px 0 var(--ae);margin-bottom:4px;transition:transform .1s,box-shadow .1s}
+#nw #act:active{transform:translateY(4px);box-shadow:0 0 0 var(--ae)}
 #sub{display:flex;justify-content:center;gap:8px;min-height:44px}#sub:empty{min-height:12px}
 #nw #sub button{font-weight:500;font-size:16px}
-.gl{background:var(--nc);border-radius:14px;overflow:hidden}
+.gl{background:var(--nc);border-radius:20px;overflow:hidden}
 .li{display:flex;align-items:center;gap:6px;min-height:46px;margin-left:16px;padding-right:12px;border-top:.5px solid var(--nl)}
 .li:first-child{border-top:0}.li>span:first-child{flex:1}.li small{color:var(--n2);font-size:14px;margin-left:6px}
 .tm{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:58px;min-height:34px;border-radius:9px;background:var(--nf);font-variant-numeric:tabular-nums}
@@ -119,17 +118,33 @@ li b{display:block}
 #wk{display:flex;gap:6px;padding:12px}#nw #wk button{flex:1;padding:0;font-size:13px;font-weight:500;color:var(--n2)}#nw #wk button[aria-pressed=true]{color:var(--ns);font-weight:700;background:none}
 .co{display:block;position:relative;height:112px;border-radius:7px;background:var(--nf);overflow:hidden;margin-bottom:6px}.co i{position:absolute;left:0;right:0;background:var(--ns)}
 .sg{display:flex;background:var(--nf);border-radius:10px;padding:2px}
-#nw .sg button,.tb .sg button{flex:1;min-height:40px;border-radius:8px;background:none;color:var(--nt);font:500 15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:0 12px}
+#nw .sg button,.tb .sg button{flex:1;min-height:40px;border-radius:8px;background:none;color:var(--nt);font:500 15px ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;padding:0 12px}
 #nw .sg button[aria-pressed=true],.tb .sg button[aria-pressed=true]{background:var(--nk);color:var(--nt);font-weight:600;box-shadow:0 1px 4px #0002}
 .pl{padding:12px}.pl p{margin:10px 4px 0;font-size:15px;color:var(--n2)}
 #nw details{margin-top:24px}#nw summary{padding:12px 16px;cursor:pointer;font-weight:500}#nw details ul{display:block;margin:0;padding:0 16px 12px}#nw details li{margin-top:12px;font-size:15px;color:var(--n2)}#nw details li b{color:var(--nt)}
 .tb{max-width:440px;margin:0 auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
 body:not(.nw) main{padding-bottom:16px}body:not(.nw) .tb .sg{background:var(--card);border-radius:14px}body:not(.nw) .tb .sg button{color:var(--ink);border-radius:12px;font-family:Nunito,sans-serif}body:not(.nw) .tb .sg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
-@media(min-width:680px){#nw{max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.hd{grid-column:1/-1}#dial{width:280px}}
+.hero{position:relative;margin:0 -16px 14px;padding:env(safe-area-inset-top) 16px 34px;overflow:hidden;color:var(--hi);background:linear-gradient(var(--h1),var(--h2))}
+.hero>*{position:relative}.hero #scene{position:absolute;inset:0;width:100%;height:calc(100% + 2px)}
+#nw .hd button,#nw h1{color:inherit}
+.hero{--h1:#7cc8f7;--h2:#d6f0ff;--hi:#17305c;--cl:#fff}
+.hero.dawn{--h1:#a9b8f5;--h2:#ffd9cf}.hero.dusk{--h1:#8f8fe8;--h2:#ffc2b5}.hero.night{--h1:#1a1f4d;--h2:#3d3f8f;--hi:#fff;--cl:#5557a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{--hi:#fff}:root:not([data-theme=light]) .hero.day{--h1:#17386b;--h2:#2d6a9f;--cl:#4b86b8}:root:not([data-theme=light]) :is(.dawn,.dusk){--h1:#2f2c66;--h2:#8a4c6b;--cl:#a5688a}}
+:root[data-theme=dark] .hero{--hi:#fff}:root[data-theme=dark] .hero.day{--h1:#17386b;--h2:#2d6a9f;--cl:#4b86b8}:root[data-theme=dark] :is(.dawn,.dusk){--h1:#2f2c66;--h2:#8a4c6b;--cl:#a5688a}
+.cloud{animation:dr 14s ease-in-out infinite alternate}.cloud.b{animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes dr{to{transform:translateX(22px)}}
+.zz{animation:zz 3s ease-in-out infinite}@keyframes zz{50%{transform:translateY(-4px);opacity:.5}}
+.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{0%{transform:scale(.92)}100%{transform:none}}
+.ic{flex:0 0 30px!important;height:30px;border-radius:10px;display:grid;place-items:center;margin-right:6px}
+.li{margin-left:12px}.li .nm{flex:1;font-weight:700}
+.m3>div{display:flex;gap:8px;align-items:center;font-weight:700}.m3 span{font-weight:500}.m3{padding:10px 14px 12px}
+@media(max-width:359px){.m3 svg,.li .ic{display:none}}
+.co{border-radius:10px}.co i{border-radius:5px}.co i.n{background:var(--na)}
+@media(min-width:680px){#nw{max-width:880px;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.hero{margin:0 0 14px;border-radius:28px}#dial{width:270px}}
 </style>
 <div id="nw" hidden>
-<div class="hd"><button id="np" aria-label="Vorige dag">‹</button><h1 id="nd"></h1><button id="nn" aria-label="Volgende dag">›</button></div>
-<section><div id="dial"><div id="ring"></div><div id="mid"></div></div>
+<section><div class="hero" id="hero"><svg id="scene" viewBox="0 0 390 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="hd"><button id="np" aria-label="Vorige dag">‹</button><h1 id="nd"></h1><button id="nn" aria-label="Volgende dag">›</button></div>
+<div id="dial"><div id="ring"></div><div id="mid"></div></div></div>
 <button id="act"></button><div id="sub"></div></section>
 <section><div class="gl" id="lst"></div><p id="nmsg" aria-live="polite"></p>
 <div class="hh"><h2>Wakker</h2><span id="avg"></span></div><div class="gl" id="wk"></div></section>
@@ -273,11 +288,17 @@ const fresh=()=>{const t=key(new Date());if(t!==today){const was=cur===today;tod
 setInterval(fresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 
 let last=null;
-const act=(txt,path)=>{const prev=JSON.stringify(D(cur)),had=!!s.days[cur];set(d=>path(d,nowm()));last={skip:txt,k:cur,prev,had,path,at:Date.now(),m:nowm()};draw2()};
+const act=(txt,path)=>{const prev=JSON.stringify(D(cur)),had=!!s.days[cur];set(d=>path(d,nowm()));last={skip:txt,k:cur,prev,had,path,at:Date.now(),m:nowm()};draw2();const e=$('dial');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
 const undo=()=>{const l=last;last=null;s.days[l.k]=JSON.parse(l.prev);set(()=>{});};
 const nudge=()=>{last.m-=5;last.at=Date.now();set(d=>last.path(d,last.m))};
-const row=(id,nm,two)=>`<div class="li" id="r${id}"><span>${nm}<small id="s${id}"></small></span><button id="x${id}" hidden>Herstel</button><span class="tm" id="ta${id}"><span></span><input type="time" id="ia${id}" aria-label="${nm}${two?' begin':''}"></span>${two?`<span id="to${id}">–</span><span class="tm" id="tb${id}"><span></span><input type="time" id="ib${id}" aria-label="${nm} eind"></span>`:''}</div>`;
-$('lst').innerHTML=row('W','Wakker')+row(0,'Dutje 1',1)+row(1,'Dutje 2',1)+row(2,'Dutje 3',1)+row('N','Nacht')+'<div class="li" id="rf"><span>Aantal dutjes</span><div class="sg" id="nfit"></div></div><div class="m3" id="m3"></div>';
+const IC={
+ W:['#ffb52e','<circle cx="12" cy="12" r="4.6" fill="#fff"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'],
+ D:['#33aef5','<path d="M7 18.5a4.2 4.2 0 0 1-.4-8.4 5.6 5.6 0 0 1 10.8 1.2A3.7 3.7 0 0 1 17 18.5z" fill="#fff"/>'],
+ N:['#6a5cf0','<path d="M13.5 3.6a8.6 8.6 0 1 0 6.9 12A7.6 7.6 0 0 1 13.5 3.6z" fill="#fff"/>']};
+const FD=['<path d="M12 7c-2-1.8-7-1.4-7 4.6C5 16.500 8 20.500 10 20.500c.9 0 1.200-.5 2-.5s1.100.5 2 .5c2 0 5-4 5-8.900C19 5.600 14 5.200 12 7z" fill="#f4604f"/><path d="M12 7c0-2 1-3.600 3-4" stroke="#3fa35b" stroke-width="2" stroke-linecap="round" fill="none"/>','<path d="M3 11h18a9 9 0 0 1-18 0z" fill="#ff9a3d"/><path d="M8 7.500c-1.200-1.300 1.200-2 0-3.500M12.500 7.500c-1.200-1.300 1.200-2 0-3.500" stroke="#b0b6d8" stroke-width="1.800" stroke-linecap="round" fill="none"/>','<path d="M12 6.500C10 5 7 4.600 3.500 5v13c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500z" fill="#6a5cf0"/><path d="M12 6.500v13" stroke="#fff" stroke-width="1.600"/>'];
+const ico=(p,n=22)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const row=(id,nm,two)=>`<div class="li" id="r${id}"><span class="ic" style="background:${(IC[id]||IC.D)[0]}">${ico((IC[id]||IC.D)[1])}</span><span class="nm">${nm}<small id="s${id}"></small></span><button id="x${id}" hidden>Herstel</button><span class="tm" id="ta${id}"><span></span><input type="time" id="ia${id}" aria-label="${nm}${two?' begin':''}"></span>${two?`<span id="to${id}">–</span><span class="tm" id="tb${id}"><span></span><input type="time" id="ib${id}" aria-label="${nm} eind"></span>`:''}</div>`;
+$('lst').innerHTML=row('W','Wakker')+row(0,'Dutje 1',1)+row(1,'Dutje 2',1)+row(2,'Dutje 3',1)+row('N','Nacht')+'<div class="li" id="rf"><span class="nm">Aantal dutjes</span><div class="sg" id="nfit"></div></div><div class="m3" id="m3"></div>';
 $('ntips').innerHTML=$('tips').innerHTML;
 const tm=(id,m,pl,bad)=>{const w=$('t'+id),i=$('i'+id);w.firstChild.textContent=m!=null?f(m):pl!=null?f(pl):'–';w.className='tm'+(m==null?' p':'')+(bad?' x':'');if(document.activeElement!==i&&i.value!==hm(m))i.value=hm(m)};
 for(const e of document.querySelectorAll('.tm input'))e.addEventListener('click',()=>{try{e.showPicker()}catch(x){}});
@@ -296,19 +317,30 @@ function state(p,m){
  const b=p.bed-15;
  return{t:'Nacht'+(m<b?', in bed over':''),v:m<b?cd(b-m):'Nu',u:m<b?'om '+f(b):'slapen rond '+f(p.bed),b:m>=960||free>=0?'Hij slaapt':'',go:(d,m)=>{if(m>=960)d.bed=m;else{d.naps[free]={a:m};d.extra=true}}};
 }
+const asleep=(d,p,m)=>d.naps.some((n,i)=>ok(n,i,d)&&n.b==null)||d.bed!=null&&!p.badBed&&m>=d.bed||d.wake==null&&m<360;
+const face=(z,m)=>z?'<circle r="18" fill="#ffe9a8" stroke="var(--nc)" stroke-width="3"/><circle cx="-8" cy="-9" r="2.500" fill="#f3d27a"/><path d="M-9 0q3 3.500 6 0M3 0q3 3.500 6 0" stroke="#4a3a1e" stroke-width="2.200" stroke-linecap="round" fill="none"/><ellipse cy="7.500" rx="2" ry="2.300" fill="#4a3a1e"/><g class="zz" fill="var(--ns)" stroke="var(--nc)" stroke-width="3" paint-order="stroke" font-weight="800"><text x="13" y="-13" font-size="15">z</text><text x="23" y="-23" font-size="11">z</text></g>'
+ :'<g stroke="#ffb52e" stroke-width="4.500" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-20V-24" transform="rotate(${a})"/>`).join('')+'</g><circle r="18" fill="#ffcf4a" stroke="var(--nc)" stroke-width="2"/><circle cx="-6" cy="-2" r="2.300" fill="#4a3a1e"/><circle cx="6" cy="-2" r="2.300" fill="#4a3a1e"/><path d="M-5.500 4.500q5.500 6 11 0" stroke="#4a3a1e" stroke-width="2.200" stroke-linecap="round" fill="none"/><circle cx="-11" cy="3.500" r="2.500" fill="#ff9a7a"/><circle cx="11" cy="3.500" r="2.500" fill="#ff9a7a"/>';
+const puff=(x,y,k,b)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="cloud ${b}" d="M12 40a14 14 0 0 1 0-28 20 20 0 0 1 38-4 16 16 0 0 1 22 8 12 12 0 0 1 2 24z" fill="var(--cl)"/></g>`;
+let ph='';
+function scene(n){
+ if(n===ph)return;ph=n;$('hero').className='hero '+n;
+ const st=[[28,70],[70,120],[34,170],[352,64],[318,112],[364,150],[60,226],[336,214],[96,60],[290,54]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%3?.7:1.100})" d="M0-6Q1-1 6 0 1 1 0 6-1 1-6 0-1-1 0-6z" fill="#ffe9a8"/>`).join('');
+ $('scene').innerHTML=(n==='night'?st:puff(-14,78,1,'')+puff(322,130,.85,'b')+puff(18,196,.6,'b'))+'<path d="M0 320v-22q24-22 50-6 22-26 56-6 26-20 54 0 30-24 60 0 28-20 54 0 32-22 60 4 26-16 56 6v24z" fill="var(--nb)"/>';
+}
 function draw2(){
  const p=plan(),d=p.d,T=cur===today,m=nowm(),st=T?state(p,m):null;
  $('nd').textContent=T?'Vandaag':date(cur).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
  $('nn').disabled=T;
- let g='<circle cx="120" cy="120" r="104" fill="none" stroke="var(--nf)" stroke-width="20"/>';
+ let g='<circle cx="120" cy="120" r="120" fill="var(--nc)"/><circle cx="120" cy="120" r="104" fill="none" stroke="var(--nf)" stroke-width="20"/>';
  g+=AR(0,p.wake,d.wake!=null?'var(--ns)':'var(--np)')+AR(p.bed,1440,d.bed!=null&&!p.badBed?'var(--ns)':'var(--np)');
- p.naps.forEach(n=>g+=AR(n.a,n.open&&T?Math.max(n.a+1,m):n.b,n.real?'var(--ns)':'var(--np)'));
+ p.naps.forEach(n=>g+=AR(n.a,n.open&&T?Math.max(n.a+1,m):n.b,n.real?'var(--na)':'var(--nq)'));
  for(const[h,x,y]of[[12,120,48],[18,192,125],[0,120,202],[6,48,125]])g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="var(--n2)">${h}</text>`;
- if(T){const t=(m-720)/1440*2*Math.PI;g+=`<circle cx="${120+104*Math.sin(t)}" cy="${120-104*Math.cos(t)}" r="8" fill="var(--no)" stroke="var(--nb)" stroke-width="3"/>`}
+ if(T){const t=(m-720)/1440*2*Math.PI;g+=`<g transform="translate(${120+104*Math.sin(t)} ${120-104*Math.cos(t)})">${face(asleep(d,p,m),m)}</g>`}
+ scene(!T?'day':m<300||m>=1200||d.bed!=null&&!p.badBed&&m>=d.bed?'night':m<480?'dawn':m<1020?'day':'dusk');
  $('ring').innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true">${g}</svg>`;
  const good=d.naps.filter((n,i)=>ok(n,i,d)&&n.b!=null),tot=good.reduce((t,n)=>t+n.b-n.a,0);
  $('mid').innerHTML=st?`${st.t}<strong>${st.v}</strong>${st.u}`:`Dutjes<strong>${good.length?cd(tot):'–'}</strong>`;
- $('act').hidden=!st?.b;if(st?.b){$('act').textContent=st.b;$('act').onclick=()=>act('',st.go)}
+ $('act').hidden=!st?.b;if(st?.b){$('act').textContent=st.b;const w=st.b==='Hij is wakker';$('act').style.cssText=w?'--ab:#ffbf3f;--at:#3d2700;--ae:#d9921a':'--ab:#6455e6;--at:#fff;--ae:#4336ae';$('act').onclick=()=>act('',st.go)}
  const fr=last&&last.k===cur&&Date.now()-last.at<300000;
  $('sub').innerHTML=fr?(last.skip?'':'<button id="u5">5 min eerder</button>')+'<button id="uu">Ongedaan maken</button>':st?.skip!=null?`<button id="us">Dutje ${st.skip+1} overslaan</button>`:'';
  if(fr){if(!last.skip)$('u5').onclick=nudge;$('uu').onclick=undo}else if(st?.skip!=null)$('us').onclick=()=>act('skip',d=>d.naps[st.skip]={skip:true});
@@ -325,10 +357,10 @@ function draw2(){
  $('nmsg').textContent=msg;
  $('rf').hidden=p.wake<360||d.naps[0].a!=null;
  btns('nfit',[[true,'1'],[false,'2']],d.fit,v=>set(d=>d.fit=v));
- $('m3').innerHTML=p.ev.slice(1).map(e=>`<div><span>${e[1]}</span>${f(e[0])}</div>`).join('');
- const ks=[6,5,4,3,2,1,0].map(i=>shift(today,-i)),Y=m=>Math.min(100,Math.max(0,(m-240)/1080*100)),bl=(a,b)=>`<i style="top:${Y(a)}%;height:${Y(b)-Y(a)}%"></i>`,wk=ks.map(k=>D(k).wake).filter(x=>x!=null);
+ $('m3').innerHTML=p.ev.slice(1).map((e,i)=>`<div>${ico(FD[i],24)}<div><span>${e[1]}</span>${f(e[0])}</div></div>`).join('');
+ const ks=[6,5,4,3,2,1,0].map(i=>shift(today,-i)),Y=m=>Math.min(100,Math.max(0,(m-240)/1080*100)),bl=(a,b,c='')=>`<i class="${c}" style="top:${Y(a)}%;height:${Y(b)-Y(a)}%"></i>`,wk=ks.map(k=>D(k).wake).filter(x=>x!=null);
  $('avg').textContent=wk.length?'gemiddeld '+f(Math.round(wk.reduce((a,b)=>a+b)/wk.length)):'';
- $('wk').innerHTML=ks.map((k,j)=>{const x=D(k),n=date(k).toLocaleDateString('nl-NL',{weekday:'short'});return`<button id="w${j}" aria-pressed="${k===cur}" aria-label="${date(k).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}${x.wake!=null?', wakker om '+f(x.wake):''}"><span class="co">${x.wake!=null?bl(240,x.wake):''}${x.naps.filter((n,i)=>ok(n,i,x)&&n.b!=null).map(n=>bl(n.a,n.b)).join('')}${x.bed!=null?bl(x.bed,1320):''}</span>${x.wake!=null?f(x.wake):'–'}<br>${n}</button>`}).join('');
+ $('wk').innerHTML=ks.map((k,j)=>{const x=D(k),n=date(k).toLocaleDateString('nl-NL',{weekday:'short'});return`<button id="w${j}" aria-pressed="${k===cur}" aria-label="${date(k).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}${x.wake!=null?', wakker om '+f(x.wake):''}"><span class="co">${x.wake!=null?bl(240,x.wake):''}${x.naps.filter((n,i)=>ok(n,i,x)&&n.b!=null).map(n=>bl(n.a,n.b,'n')).join('')}${x.bed!=null?bl(x.bed,1320):''}</span>${x.wake!=null?f(x.wake):'–'}<br>${n}</button>`}).join('');
  ks.forEach((k,j)=>$('w'+j).onclick=()=>{go(k);scrollTo(0,0)});
  btns('nst',[0,1,2,3,4].map(i=>[i,i+1]),s.stap,v=>set(()=>s.stap=v));$('nstt').textContent=$('staptxt').textContent;
 }
