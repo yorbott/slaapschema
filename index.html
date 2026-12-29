@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Slaapschema dreumes</title>
+<meta name="claude:search" content="Interactief dagritme en slaapschema voor een dreumes, in het Nederlands. Je kiest hoe laat hij wakker werd, in welke stap je zit en hoe het dutje ging; een tijdlijn met een lucht van nacht naar dag toont dutjes, eten en bedtijd. Ook bekend als dutjesplanner of slaapplanner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Slaapschema">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd564;--ink:#1b2754;--card:#fff;--on:#1b2754;--onink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131c40;--ink:#fff3d2;--card:#223063;--on:#ffd564;--onink:#1b2754}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.t{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+h1{font-size:34px}h2{font-size:22px}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:6px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+button:focus-visible{outline:3px solid #e2553d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#now{margin:6px 0 20px;font-size:17px}
+.cols{display:grid;gap:24px}
+@media(min-width:680px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.row{display:flex;gap:8px}.row button{flex:1}
+.step{align-items:center}.step button{flex:0 0 56px;font-size:26px}
+#wake{flex:1;text-align:center;font:700 46px/1 "Baloo 2",sans-serif}
+.hint{margin:8px 0 0;font-size:15px}
+</style>
+<h1>Slaapschema</h1>
+<p id="now" aria-live="polite"></p>
+<div class="cols"><div>
+<fieldset><legend>Hoe laat werd hij wakker?</legend>
+<div class="row step"><button id="min" aria-label="Kwartier eerder">−</button><output id="wake"></output><button id="plus" aria-label="Kwartier later">+</button></div></fieldset>
+<fieldset id="fitset"><legend>Is hij fit genoeg voor één dutje?</legend><div class="row" id="fit"></div></fieldset>
+<fieldset><legend>In welke stap zitten jullie?</legend><div class="row" id="stap"></div><p class="hint" id="staptxt"></p></fieldset>
+<fieldset><legend id="dutq"></legend><div class="row" id="dut"></div><p class="hint" id="duttxt"></p></fieldset>
+</div>
+<style>
+#sky{position:relative;height:806px;border-radius:26px;overflow:hidden;color:#1b2754;background:linear-gradient(#1d2b5c 0,#1d2b5c 3%,#f59b7d 11%,#ffdf94 19%,#a5daf5 33%,#a5daf5 68%,#ffd08a 81%,#ee8671 88%,#1d2b5c 95%)}
+#sky svg{position:absolute;right:14px}
+.h{position:absolute;left:0;right:0;border-top:1px solid #ffffff55}
+.e{position:absolute;left:12px;right:80px;background:#fff;border-radius:12px;padding:0 12px;font-size:15px;line-height:24px;height:24px;display:flex;gap:10px;white-space:nowrap}
+.e time{font-weight:700;flex:0 0 42px}
+.z{background:#1d2b5c;color:#fff;display:block;padding:6px 12px;line-height:1.3;white-space:normal}
+.z b.t{display:block;font-size:18px}
+#nu{position:absolute;left:0;right:0;border-top:3px solid #d8321d;z-index:3}
+#nu span{position:absolute;right:8px;top:-14px;background:#d8321d;color:#fff;border-radius:9px;font-size:13px;font-weight:700;padding:3px 8px}
+</style>
+<div id="sky" role="img"></div></div>
+<style>
+.tips{margin-top:36px}ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 28px;padding:0;margin:16px 0 0;list-style:none}
+li b{display:block}
+</style>
+<section class="tips"><h2>Als het anders loopt</h2><ul>
+<li><b>Te vroeg wakker</b>Houd het donker en saai tot de dag begint. Huilt hij, troost hem dan kort en rustig.</li>
+<li><b>Laat of lang dutje</b>Maak hem uiterlijk 15:45 wakker. Geef na 16:00 geen dutje meer.</li>
+<li><b>Moe rond 9:00</b>Ga rond 8:45 naar buiten. Let op dat hij niet even wegdommelt in de auto of kinderwagen.</li>
+<li><b>Klaar voor één dutje</b>Hij weigert dutje 2 vaak, 1 à 2 weken lang, of wordt meestal na 6:00 wakker.</li>
+<li><b>Na 2 weken nog steeds 5:00 à 5:30</b>Schuif de bedtijd per kwartier naar 19:30 à 19:45.</li>
+<li><b>Overleg met consultatiebureau of huisarts</b>Bij vaak snurken, pijn of als hij overdag erg moe is.</li>
+</ul><p class="hint">Alle tijden zijn richttijden. Een kwartier speling is prima.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),f=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const N1=[540,555,570,585,600],N2=[825,825,840,855,870],BEGIN=[315,330,345,360,375];
+const WHEN=['Week 1','Dag 8 t/m 11','Dag 12 t/m 15','Dag 16 t/m 19','Vanaf dag 20'];
+const day=new Date().toDateString();
+let s={wake:300,fit:true,stap:0,dut:'goed',day};
+const load=o=>{if(o&&typeof o==='object'){s={...s,...o};if(s.day!==day){s.dut='goed';s.fit=true;s.day=day}}};
+try{load(JSON.parse(localStorage.getItem('slaapschema')))}catch(e){}
+function plan(){
+ const start=Math.max(s.wake,BEGIN[s.stap]),one=s.wake>=360&&s.fit;
+ const bed=1140-({goed:0,kort:30,niet:one?60:45})[s.dut];
+ let naps;
+ if(one)naps=[[705,840,'Dutje','Wek hem uiterlijk 14:00']];
+ else{const a=Math.max(N1[s.stap],s.wake+180);let i=N1.findIndex(x=>x>=a);if(i<0)i=4;
+  naps=[[a,a+45,'Dutje 1','Maximaal 45 minuten'],[N2[i],N2[i]+60,'Dutje 2','Ongeveer een uur']]}
+ return{start,one,bed,naps,ev:[[start,'Dag begint, ontbijt'],[one?660:720,'Lunch'],[bed-90,'Avondeten'],[bed-30,'Bedritueel']]};
+}
+const btns=(id,opts,key)=>{$(id).innerHTML=opts.map(([v,t],i)=>`<button id="${id}${i}" aria-pressed="${s[key]===v}">${t}</button>`).join('');
+ opts.forEach(([v],i)=>$(id+i).onclick=()=>{s[key]=v;draw();$(id+i).focus()})};
+const y=m=>(m-270)/60*52;
+const sun='<svg style="top:330px" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g stroke="#ffc93c" stroke-width="5" stroke-linecap="round"><path d="M28 4v5M28 47v5M4 28h5M47 28h5M11 11l4 4M41 41l4 4M45 11l-4 4M15 41l-4 4"/></g><circle cx="28" cy="28" r="14" fill="#ffc93c"/></svg>';
+const moon='<svg style="bottom:8px" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M28 5a17 17 0 1 0 11 27A15 15 0 0 1 28 5z" fill="#ffe9a8"/></svg>';
+function draw(){
+ const p=plan();
+ $('wake').textContent=f(s.wake);$('min').disabled=s.wake<=270;$('plus').disabled=s.wake>=450;
+ $('fitset').hidden=s.wake<360;
+ btns('fit',[[true,'Ja, fit'],[false,'Nee, moe']],'fit');
+ btns('stap',[0,1,2,3,4].map(i=>[i,i+1]),'stap');
+ $('staptxt').textContent=`${WHEN[s.stap]}: dutje 1 om ${f(N1[s.stap])}, dag begint niet vóór ${f(BEGIN[s.stap])}. Lukt het nog niet? Blijf dan wat langer op deze stap.`;
+ $('dutq').textContent=p.one?'Hoe ging het dutje?':'Hoe ging dutje 2?';
+ btns('dut',[['goed','Goed'],['kort','Kort'],['niet','Mislukt']],'dut');
+ $('duttxt').textContent=s.dut==='goed'?'Bedtijd blijft 19:00.':`Vanavond eerder naar bed: ${f(p.bed)}.`;
+ let h='';for(let m=300;m<1200;m+=60)h+=`<div class="h" style="top:${y(m)}px"></div>`;
+ const z=(a,b,t,d)=>`<div class="e z" style="top:${y(a)}px;height:${y(b)-y(a)}px"><b class="t">${t}</b>${d}</div>`;
+ const gap=p.start-s.wake;
+ if(gap>=45)h+=z(s.wake,p.start-4,'Donker en saai',gap>=60?`Tot ${f(p.start)}`:'');
+ p.naps.forEach(n=>{const slim=n[1]-n[0]<60;h+=slim
+  ?`<div class="e z" style="top:${y(n[0])}px;height:${y(n[1])-y(n[0])}px;line-height:27px"><b>${f(n[0])}–${f(n[1])}</b> ${n[2]}</div>`
+  :z(n[0],n[1],`${f(n[0])}–${f(n[1])}`,n[2]+(n[1]-n[0]>60?'<br>'+n[3]:''))});
+ p.ev.forEach(e=>h+=`<div class="e" style="top:${y(e[0])}px"><time>${f(e[0])}</time>${e[1]}</div>`);
+ h+=`<div class="e" style="top:${y(p.bed)}px;background:#ffd564"><time>${f(p.bed)}</time><b>Slapen</b></div>`;
+ $('sky').innerHTML=sun+moon+h+'<div id="nu" hidden><span>Nu</span></div>';
+ $('sky').setAttribute('aria-label','Tijdlijn: '+[...p.ev.map(e=>[e[0],e[1]]),...p.naps.map(n=>[n[0],n[2]+' tot '+f(n[1])]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).map(e=>f(e[0])+' '+e[1]).join(', '));
+ tick();
+ try{localStorage.setItem('slaapschema',JSON.stringify(s))}catch(e){}
+}
+function tick(){
+ const d=new Date(),m=d.getHours()*60+d.getMinutes(),p=plan(),n=$('nu');
+ n.hidden=m<270||m>1200;n.style.top=y(m)+'px';
+ const nap=p.naps.find(n=>m>=n[0]&&m<n[1]);
+ const next=[...p.ev,...p.naps.map(n=>[n[0],n[2]]),[p.bed,'Slapen']].sort((a,b)=>a[0]-b[0]).find(e=>e[0]>m);
+ $('now').textContent=nap?`Nu: ${nap[2].toLowerCase()}, tot ${f(nap[1])}.`:next?`Straks om ${f(next[0])}: ${next[1].toLowerCase()}.`:'De dag zit erop. Welterusten.';
+}
+$('min').onclick=()=>{s.wake=Math.max(270,s.wake-15);draw()};
+$('plus').onclick=()=>{s.wake=Math.min(450,s.wake+15);draw()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>s);
+const go=d=>{if(d&&d.day)load(d);draw();setInterval(()=>{if(new Date().toDateString()!==s.day)location.reload();else tick()},30000)};
+hot?.ready?hot.ready(go):go(hot?.data);
+}
+</script></body></html>
